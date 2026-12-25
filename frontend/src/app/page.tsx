@@ -1,6 +1,7 @@
 import { apiFetch } from "@/lib/games";
 import { GameCard } from "@/components/gamecard";
 import { GameLog } from "@/lib/types";
+import { getCurrentUser } from "@/lib/session";
 import Link from "next/link";
 
 type GameLogPlus = GameLog & {
@@ -10,10 +11,26 @@ type GameLogPlus = GameLog & {
 export default async function Home() {
   const path = "activity";
   const logs: GameLogPlus[] = await apiFetch(path);
+  const user = await getCurrentUser();
 
   return (
     <div className="max-w-6xl mx-auto px-4 py-8">
-      <h1 className="text-2xl font-bold mb-4">Recent activity</h1>
+      {user !== null ? (
+        <div className="flex flex-row items-center mb-20">
+          <h1 className="text-3xl text-text-primary/60">Welcome back, {" "}
+            <Link href={`/users/${user.username}`} className="font-semibold text-text-primary hover:underline">{user.username}.</Link>
+            {" "}Here&apos;s what&apos;s happening...</h1>
+        </div>
+      ) : (
+        <div className="flex flex-row items-center mb-20">
+          <h1 className="text-3xl text-text-primary/60">Track the games you play, rate them, and see what others think.{" "}
+            <Link href={`/login`} className="font-semibold text-text-primary hover:underline">Log in (or sign up!)</Link>
+          </h1>
+        </div>
+      )}
+
+
+      <h2 className="text-2xl font-bold mb-4">Recent activity</h2>
 
       {logs.length === 0 ? (
         <p className="border-t border-text-muted py-6 text-text-primary/60">No activity yet.</p>
