@@ -3,9 +3,10 @@ import { userRoutes } from "./routes/users";
 import { gameRoutes } from "./routes/games";
 import { gameLogRoutes } from "./routes/gameLogs";
 import { authRoutes } from "./routes/auth";
+import { activityRoutes } from "./routes/activity";
 import { withCors } from "./lib/cors";
 
-export const routes = { ...userRoutes, ...gameRoutes, ...gameLogRoutes, ...authRoutes };
+export const routes = { ...userRoutes, ...gameRoutes, ...gameLogRoutes, ...authRoutes, ...activityRoutes };
 
 if (import.meta.main) {
   const server = Bun.serve({
