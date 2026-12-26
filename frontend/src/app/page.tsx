@@ -35,7 +35,7 @@ export default async function Home() {
       {logs.length === 0 ? (
         <p className="border-t border-text-muted py-6 text-text-primary/60">No activity yet.</p>
       ) : (
-        <div className="flex flex-row gap-x-6 overflow-x-auto pb-4">
+        <div className="flex flex-row gap-x-6 overflow-x-auto pb-4 scrollbar-thin scrollbar-thumb-text-muted scrollbar-track-transparent">
           {logs.map((log) => (
             <div key={log.id} className="flex flex-col gap-y-1 w-45 shrink-0">
               <GameCard game={log} rating={log.rating} />
