@@ -20,6 +20,7 @@ Currently working on the beta with a number of features working, such as:
 - Ratings and written reviews, with average scores
 - Accounts and login
 - User pages to view someone's library and reviews
+- Home page with recent activity from everyone
 
 ### What's Next
-- Home page displaying recent reviews from everyone
+- Polish and deployment for the beta
