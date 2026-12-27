@@ -143,3 +143,33 @@ test("GET /game-logs?user_id&igdb_id returns only that game", async () => {
   expect(logs.length).toBe(1);
   expect(logs[0]).toMatchObject({ igdb_id: 1942, title: "The Witcher 3" });
 });
+
+test("a review can be exactly 5000 characters, but no longer", async () => {
+  const { cookie } = await registerUser(server.url, "m@test.com", "mike");
+  await seedGame(1942);
+
+  const atLimit = await postLog(cookie, { igdb_id: 1942, review_text: "a".repeat(5000) });
+  expect(atLimit.status).toBe(201);
+
+  const overLimit = await postLog(cookie, { igdb_id: 1942, review_text: "a".repeat(5001) });
+  expect(overLimit.status).toBe(400);
+});
+
+test("a review that isn't a string is rejected", async () => {
+  const { cookie } = await registerUser(server.url, "m@test.com", "mike");
+  await seedGame(1942);
+
+  for (const review_text of [12345, true, {}, ["great"]]) {
+    const res = await postLog(cookie, { igdb_id: 1942, review_text });
+    expect(res.status).toBe(400);
+  }
+});
+
+test("a log can be saved with a null review", async () => {
+  const { cookie } = await registerUser(server.url, "m@test.com", "mike");
+  await seedGame(1942);
+
+  const res = await postLog(cookie, { igdb_id: 1942, rating: 8, review_text: null });
+  expect(res.status).toBe(201);
+  expect((await res.json() as { review_text: string | null }).review_text).toBeNull();
+});

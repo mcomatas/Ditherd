@@ -88,6 +88,7 @@ const Form = ({ onClose, userReview, game }: { onClose: () => void, userReview: 
               placeholder="Write your review here..."
               name="review"
               value={reviewText ?? ""}
+              maxLength={5000}
               onChange={(e) => setReviewText(e.target.value)}
             />
             <button

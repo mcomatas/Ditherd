@@ -76,6 +76,9 @@ export const gameLogRoutes = {
         if (rating != null && (typeof rating !== "number" || rating < 1 || rating > 10)) {
           return Response.json({ error: "Rating must be 1-10" }, { status: 400 });
         }
+        if (review_text != null && (typeof review_text !== "string" || review_text.length > 5000)) {
+          return Response.json({ error: "Review must be 5000 characters or fewer" }, { status: 400 });
+        }
 
         const game = await ensureGameCached(igdb_id);
         if (!game) return Response.json({ error: "Game not found on IGDB" }, { status: 404 });
