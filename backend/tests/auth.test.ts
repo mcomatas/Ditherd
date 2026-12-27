@@ -334,3 +334,37 @@ test("GET /auth/me with garbage cookie", async () => {
   expect(response.status).toBe(401);
   expect(await response.json()).toEqual({ error: "Unauthorized" });
 })
+
+// EMAIL CAPITALS
+const postAuth = (path: "register" | "login", body: object) =>
+  fetch(url(`auth/${path}`), {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+  });
+
+test("register saves the email in lowercase", async () => {
+  const res = await postAuth("register", { email: "Me@Test.com", username: "mike", password: "password123" });
+  expect(res.status).toBe(201);
+  expect((await res.json() as { email: string }).email).toBe("me@test.com");
+});
+
+test("register treats different capitals as the same email", async () => {
+  await registerUser(server.url, "me@test.com", "mike");
+  const res = await postAuth("register", { email: "ME@test.com", username: "mike2", password: "password123" });
+  expect(res.status).toBe(409);
+});
+
+test("login ignores capitals in the email", async () => {
+  await registerUser(server.url, "me@test.com", "mike");
+  const res = await postAuth("login", { email: "Me@Test.com", password: "password123" });
+  expect(res.status).toBe(200);
+});
+
+test("register and login reject an email that isn't a string", async () => {
+  const email = ["me@test.com"];
+  const registered = await postAuth("register", { email, username: "mike", password: "password123" });
+  const loggedIn = await postAuth("login", { email, password: "password123" });
+  expect(registered.status).toBe(400);
+  expect(loggedIn.status).toBe(400);
+});

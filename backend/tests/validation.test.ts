@@ -1,5 +1,5 @@
 import { test, expect } from "bun:test";
-import { parseUsername } from "../src/lib/validation.ts";
+import { parseUsername, parseEmail } from "../src/lib/validation.ts";
 
 test("parseUsername trims and lowercases", () => {
   expect(parseUsername("  Mike_99 ")).toBe("mike_99");
@@ -21,5 +21,15 @@ test("parseUsername rejects characters outside the allowed set", () => {
 test("parseUsername rejects non-strings", () => {
   for (const value of [undefined, null, 12345, {}, ["mike"]]) {
     expect(parseUsername(value)).toBeNull();
+  }
+});
+
+test("parseEmail trims and lowercases", () => {
+  expect(parseEmail("  Me@Test.COM ")).toBe("me@test.com");
+});
+
+test("parseEmail rejects anything without an @, and non-strings", () => {
+  for (const value of ["", "   ", "me.test.com", undefined, null, 12345, {}, ["me@test.com"]]) {
+    expect(parseEmail(value)).toBeNull();
   }
 });

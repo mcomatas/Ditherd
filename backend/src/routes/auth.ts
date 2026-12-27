@@ -1,7 +1,7 @@
 import { db } from '../db.ts';
 import { createSession, buildSessionCookie, buildClearCookie, getUserId } from "../lib/auth.ts";
 import { isUniqueViolation } from "../lib/db-errors.ts";
-import { parseUsername } from '../lib/validation.ts';
+import { parseUsername, parseEmail } from '../lib/validation.ts';
 
 export const authRoutes = {
   "/auth/register": {
@@ -11,7 +11,8 @@ export const authRoutes = {
         if (!email || !username || !password) {
           return Response.json({ error: "Missing email, username, or password" }, { status: 400 });
         }
-        if (typeof email === "string" && !email.includes("@")) {
+        const cleanEmail = parseEmail(email);
+        if (!cleanEmail) {
           return Response.json({ error: "Invalid email" }, { status: 400 });
         }
         if (password.length < 8) return Response.json({ error: "Password must be at least 8 characters" }, { status: 400 });
@@ -28,7 +29,7 @@ export const authRoutes = {
         const user = await db.begin(async (tx) => {
           const [user] = await tx`
             INSERT INTO users (email, username)
-            VALUES (${email}, ${cleanUsername})
+            VALUES (${cleanEmail}, ${cleanUsername})
             RETURNING id, email, username
           `;
           await tx`
@@ -63,13 +64,14 @@ export const authRoutes = {
         if (!email || !password) {
           return Response.json({ error: "Missing email or password" }, { status: 400 });
         }
-        if (typeof email === "string" && !email.includes("@")) {
+        const cleanEmail = parseEmail(email);
+        if (!cleanEmail) {
           return Response.json({ error: "Invalid email" }, { status: 400 });
         }
 
         const [user] = await db`
           SELECT id, email, username FROM users
-          WHERE email = ${email}
+          WHERE email = ${cleanEmail}
         `;
         if (!user) return invalid();
         const [account] = await db`
