@@ -102,3 +102,16 @@ test("PATCH with only an email leaves the username alone", async () => {
   expect(body.email).toBe("new@test.com");
   expect(body.username).toBe("mike");
 });
+
+test("PATCH saves the email in lowercase", async () => {
+  const { id, cookie } = await registerUser(server.url, "m@test.com", "mike");
+  const res = await patchUser(id, cookie, { email: "New@Test.com" });
+  expect(res.status).toBe(200);
+  expect((await res.json() as { email: string }).email).toBe("new@test.com");
+});
+
+test("PATCH rejects an empty email even when a username is sent", async () => {
+  const { id, cookie } = await registerUser(server.url, "m@test.com", "mike");
+  const res = await patchUser(id, cookie, { email: "", username: "newname" });
+  expect(res.status).toBe(400);
+});

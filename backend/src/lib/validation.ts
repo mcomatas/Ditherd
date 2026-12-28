@@ -7,3 +7,10 @@ export function parseUsername(input: unknown): string | null {
   if (!USERNAME_PATTERN.test(cleanedInput)) return null;
   return cleanedInput;
 }
+
+export function parseEmail(input: unknown): string | null {
+  if (typeof input !== "string") return null;
+  const cleanedInput = input.trim().toLowerCase();
+  if (!cleanedInput.includes("@")) return null;
+  return cleanedInput;
+}

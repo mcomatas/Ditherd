@@ -1,7 +1,7 @@
 import { db } from '../db.ts'
 import { getUserId } from '../lib/auth.ts'
 import { isUniqueViolation } from '../lib/db-errors.ts'
-import { parseUsername } from '../lib/validation.ts'
+import { parseUsername, parseEmail } from '../lib/validation.ts'
 
 export const userRoutes = {
   // This endpoint gets all users, probably don't want people getting users
@@ -55,8 +55,12 @@ export const userRoutes = {
 
         const { email, username } = await req.json() as { email?: string; username?: string };
         if (!email && !username) return Response.json({ error: "email or username required"}, { status: 400 });
-        if (typeof email === "string" && !email.includes("@")) {
-          return Response.json({ error: "Invalid email" }, { status: 400 });
+        let cleanEmail: string | null = null;
+        if (email !== undefined) {
+          cleanEmail = parseEmail(email);
+          if (!cleanEmail) {
+            return Response.json({ error: "Invalid email" }, { status: 400 });
+          }
         }
         let cleanUsername: string | null = null;
         if (username !== undefined) {
@@ -71,8 +75,8 @@ export const userRoutes = {
 
         const [user] = await db`
           UPDATE users
-          SET email      = COALESCE(${email ?? null}, email),
-              username   = COALESCE(${cleanUsername ?? null}, username),
+          SET email      = COALESCE(${cleanEmail}, email),
+              username   = COALESCE(${cleanUsername}, username),
               updated_at = NOW()
           WHERE id = ${id}
           RETURNING id, email, username, created_at, updated_at

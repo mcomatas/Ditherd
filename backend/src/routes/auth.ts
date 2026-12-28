@@ -1,17 +1,27 @@
 import { db } from '../db.ts';
 import { createSession, buildSessionCookie, buildClearCookie, getUserId } from "../lib/auth.ts";
 import { isUniqueViolation } from "../lib/db-errors.ts";
-import { parseUsername } from '../lib/validation.ts';
+import { parseUsername, parseEmail } from '../lib/validation.ts';
+import { loginLimiter, registerLimiter } from '../lib/rateLimit.ts';
 
 export const authRoutes = {
   "/auth/register": {
-    POST: async (req: Bun.BunRequest) => {
+    POST: async (req: Bun.BunRequest, server: Bun.Server<undefined>) => {
       try {
+        const ip = server.requestIP(req)?.address ?? "unknown";
+        if (!registerLimiter.isAllowed(ip)) {
+          return Response.json(
+            { error: "Too many attempts. Please try again later." },
+            { status: 429 }
+          );
+        }
+
         const { email, username, password } = await req.json() as { email?: string, username?: string, password?: string }
         if (!email || !username || !password) {
           return Response.json({ error: "Missing email, username, or password" }, { status: 400 });
         }
-        if (typeof email === "string" && !email.includes("@")) {
+        const cleanEmail = parseEmail(email);
+        if (!cleanEmail) {
           return Response.json({ error: "Invalid email" }, { status: 400 });
         }
         if (password.length < 8) return Response.json({ error: "Password must be at least 8 characters" }, { status: 400 });
@@ -28,7 +38,7 @@ export const authRoutes = {
         const user = await db.begin(async (tx) => {
           const [user] = await tx`
             INSERT INTO users (email, username)
-            VALUES (${email}, ${cleanUsername})
+            VALUES (${cleanEmail}, ${cleanUsername})
             RETURNING id, email, username
           `;
           await tx`
@@ -55,21 +65,30 @@ export const authRoutes = {
   },
 
   "/auth/login": {
-    POST: async (req: Bun.BunRequest) => {
+    POST: async (req: Bun.BunRequest, server: Bun.Server<undefined>) => {
       try {
+        const ip = server.requestIP(req)?.address ?? "unknown";
+        if (!loginLimiter.isAllowed(ip)) {
+          return Response.json(
+            { error: "Too many attempts. Please try again later." },
+            { status: 429 }
+          );
+        }
+
         const invalid = () => Response.json({ error: "Invalid email or password" }, { status: 401 });
 
         const { email, password } = await req.json() as { email?: string, password?: string }
         if (!email || !password) {
           return Response.json({ error: "Missing email or password" }, { status: 400 });
         }
-        if (typeof email === "string" && !email.includes("@")) {
+        const cleanEmail = parseEmail(email);
+        if (!cleanEmail) {
           return Response.json({ error: "Invalid email" }, { status: 400 });
         }
 
         const [user] = await db`
           SELECT id, email, username FROM users
-          WHERE email = ${email}
+          WHERE email = ${cleanEmail}
         `;
         if (!user) return invalid();
         const [account] = await db`

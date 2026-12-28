@@ -4,9 +4,10 @@ import Image from "next/image";
 import { DetailedGame } from "@/lib/types";
 import { ImageModal } from "@/components/imagemodal";
 import { useState } from "react";
+import { getCoverUrl } from "@/lib/covers";
 
 export const GameDetail = ({ game, children }: { game: DetailedGame, children?: React.ReactNode }) => {
-
+  const cover = getCoverUrl(game.cover_url);
   const [expanded, setExpanded] = useState(false);
   // Heuristic: show the toggle only when the description is long enough to clamp.
   // Approximate (char count, not rendered lines) but no layout measurement needed.
@@ -32,8 +33,8 @@ export const GameDetail = ({ game, children }: { game: DetailedGame, children?: 
       >
         <div className="flex flex-col shrink-0">
           <ImageModal
-            thmb={game.cover_url}
-            full={game.cover_url.replace("t_cover_big", "t_1080p")}
+            thmb={cover.replace("t_cover_big", "t_1080p")}
+            full={cover.replace("t_cover_big", "t_1080p")}
           />
         </div>
         <div className="flex flex-col max-w-1/2 p-4">

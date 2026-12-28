@@ -2,7 +2,7 @@ import { ReviewsResponse, User, Game } from "@/lib/types";
 import { ReviewForm } from "@/components/reviewform"
 import { AddRemoveGameButton } from "@/components/addremovegamebutton";
 
-export const ReviewsDetail = ({ reviews, user, game }: { reviews: ReviewsResponse, user: User, game: Game }) => {
+export const ReviewsDetail = ({ reviews, user, game }: { reviews: ReviewsResponse, user: User | null, game: Game }) => {
   const { avg_rating, rating_count } = reviews.stats;
   return (
     <div>
@@ -13,7 +13,7 @@ export const ReviewsDetail = ({ reviews, user, game }: { reviews: ReviewsRespons
       </div>
       <br />
       <p className="text-sm text-text-secondary">
-        {rating_count} rating{Number(rating_count) > 1 ? "s" : ""}
+        {rating_count} rating{Number(rating_count) !== 1 ? "s" : ""}
       </p>
       <div className="border-b border-solid border-text-muted"/>
       <h2 className=" text-2xl font-bold">
