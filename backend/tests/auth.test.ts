@@ -53,7 +53,7 @@ test("Missing email", async () => {
   });
 
   expect(res.status).toBe(400);
-  expect(await res.json()).toEqual({ error: "Missing email, username, or password" });
+  expect(await res.json()).toEqual({ error: "Invalid or missing email, username, or password" });
 });
 
 test("Missing username", async () => {
@@ -64,7 +64,7 @@ test("Missing username", async () => {
   });
 
   expect(res.status).toBe(400);
-  expect(await res.json()).toEqual({ error: "Missing email, username, or password" });
+  expect(await res.json()).toEqual({ error: "Invalid or missing email, username, or password" });
 });
 
 test("Missing password", async () => {
@@ -75,7 +75,7 @@ test("Missing password", async () => {
   });
 
   expect(res.status).toBe(400);
-  expect(await res.json()).toEqual({ error: "Missing email, username, or password" });
+  expect(await res.json()).toEqual({ error: "Invalid or missing email, username, or password" });
 });
 
 test("Password under 8 characters", async () => {
