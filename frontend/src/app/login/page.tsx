@@ -86,6 +86,8 @@ export default function LoginPage() {
           value={password}
           onChange={(e) => setPassword(e.target.value)}
           required
+          minLength={8}
+          autoComplete="new-password"
           className="rounded-md bg-white/10 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/40"
         />
 
@@ -108,6 +110,12 @@ export default function LoginPage() {
           ? "Already have an account? Log in"
           : "Need an account? Sign up"}
       </button>
+
+      {!isRegister && (
+        <p className="mt-4 text-sm text-text-primary/60">
+          Forgot your password? Message me and I&apos;ll send you a reset link.
+        </p>
+      )}
     </div>
   );
 }
