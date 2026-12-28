@@ -3,6 +3,7 @@ import { createSession, buildSessionCookie, buildClearCookie, getUserId } from "
 import { isUniqueViolation } from "../lib/db-errors.ts";
 import { parseUsername, parseEmail } from '../lib/validation.ts';
 import { loginLimiter, registerLimiter } from '../lib/rateLimit.ts';
+import { hashResetToken } from '../lib/passwordReset.ts';
 
 export const authRoutes = {
   "/auth/register": {
@@ -17,8 +18,8 @@ export const authRoutes = {
         }
 
         const { email, username, password } = await req.json() as { email?: string, username?: string, password?: string }
-        if (!email || !username || !password) {
-          return Response.json({ error: "Missing email, username, or password" }, { status: 400 });
+        if (!email || !username || !password || typeof password !== "string") {
+          return Response.json({ error: "Invalid or missing email, username, or password" }, { status: 400 });
         }
         const cleanEmail = parseEmail(email);
         if (!cleanEmail) {
@@ -144,6 +145,52 @@ export const authRoutes = {
 
         return Response.json(user, { status: 200 });
       } catch (err: any) {
+        console.error(err);
+        return Response.json({ error: "Internal server error" }, { status: 500 });
+      }
+    }
+  },
+
+  "/auth/reset-password": {
+    POST: async (req: Bun.BunRequest) => {
+      try {
+        const { token, password } = await req.json() as { token?: string, password?: string }
+        if (typeof token !== "string" || typeof password !== "string" || !token || !password) {
+          return Response.json({ error: "Invalid or missing token or password" }, { status: 400 });
+        }
+        if (password.length < 8) return Response.json({ error: "Password must be at least 8 characters" }, { status: 400 });
+
+        const success = await db.begin(async (tx) => {
+          const [reset] = await tx`
+            DELETE FROM password_resets
+            WHERE token_hash = ${hashResetToken(token)} AND expires_at > NOW()
+            RETURNING user_id
+          `;
+          if (!reset) return false;
+
+
+          // save password, then log out everywhere
+          const hashedPassword = await Bun.password.hash(password);
+          // Save new password
+          await tx`
+            UPDATE accounts
+            SET password_hash = ${hashedPassword}
+            WHERE user_id = ${reset.user_id} AND provider = 'password'
+          `;
+
+          // Delete all sessions with user_id (log out everywhere)
+          await tx`
+            DELETE FROM sessions
+            WHERE user_id = ${reset.user_id}
+          `
+
+          return true;
+        });
+
+        if (!success) return Response.json({ error: "This reset link is invalid or has expired" }, { status: 400 });
+
+        return new Response(null, { status: 204 });
+      } catch (err) {
         console.error(err);
         return Response.json({ error: "Internal server error" }, { status: 500 });
       }
