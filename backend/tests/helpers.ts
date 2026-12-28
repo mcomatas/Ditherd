@@ -1,5 +1,6 @@
 import { routes } from "../src/index.ts";
 import { db } from "../src/db.ts"
+import { loginLimiter, registerLimiter } from "../src/lib/rateLimit.ts";
 
 export function startTestServer() {
   // port 0 = OS picks a free port, it does not clash with dev server on 3000
@@ -12,6 +13,10 @@ export async function resetDb() {
     throw new Error(`resetDb refused: DATABASE_URL is not a test DB (${Bun.env.DATABASE_URL})`);
   }
   await db`TRUNCATE users, accounts, game_logs, sessions, games RESTART IDENTITY CASCADE`
+
+  // Every test request comes from the same IP, so clear the attempt counts too
+  loginLimiter.reset();
+  registerLimiter.reset();
 }
 
 // Seed a cached game directly, so POST /game-logs (via ensureGameCached) finds it

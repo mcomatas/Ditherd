@@ -2,11 +2,20 @@ import { db } from '../db.ts';
 import { createSession, buildSessionCookie, buildClearCookie, getUserId } from "../lib/auth.ts";
 import { isUniqueViolation } from "../lib/db-errors.ts";
 import { parseUsername, parseEmail } from '../lib/validation.ts';
+import { loginLimiter, registerLimiter } from '../lib/rateLimit.ts';
 
 export const authRoutes = {
   "/auth/register": {
-    POST: async (req: Bun.BunRequest) => {
+    POST: async (req: Bun.BunRequest, server: Bun.Server<undefined>) => {
       try {
+        const ip = server.requestIP(req)?.address ?? "unknown";
+        if (!registerLimiter.isAllowed(ip)) {
+          return Response.json(
+            { error: "Too many attempts. Please try again later." },
+            { status: 429 }
+          );
+        }
+
         const { email, username, password } = await req.json() as { email?: string, username?: string, password?: string }
         if (!email || !username || !password) {
           return Response.json({ error: "Missing email, username, or password" }, { status: 400 });
@@ -56,8 +65,16 @@ export const authRoutes = {
   },
 
   "/auth/login": {
-    POST: async (req: Bun.BunRequest) => {
+    POST: async (req: Bun.BunRequest, server: Bun.Server<undefined>) => {
       try {
+        const ip = server.requestIP(req)?.address ?? "unknown";
+        if (!loginLimiter.isAllowed(ip)) {
+          return Response.json(
+            { error: "Too many attempts. Please try again later." },
+            { status: 429 }
+          );
+        }
+
         const invalid = () => Response.json({ error: "Invalid email or password" }, { status: 401 });
 
         const { email, password } = await req.json() as { email?: string, password?: string }
