@@ -2,7 +2,7 @@ export type Game = {
   igdb_id: number,
   slug: string,
   title: string,
-  cover_url: string,
+  cover_url: string | null,
 }
 
 export type GameLog = Game & {

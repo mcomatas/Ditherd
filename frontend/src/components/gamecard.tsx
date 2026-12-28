@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { Game } from "@/lib/types";
+import { getCoverUrl } from "@/lib/covers";
 
 export const GameCard = ({ game, rating }: { game: Game; rating?: string | null }) => {
   return (
@@ -15,7 +16,7 @@ export const GameCard = ({ game, rating }: { game: Game; rating?: string | null 
       }
       <Image
         className="rounded-lg border-black border-solid border-2 aspect-9/12 hover:border-text-primary/70 hover:border-4 transition-all"
-        src={game.cover_url}
+        src={getCoverUrl(game.cover_url)}
         alt={game.title}
         height={300}
         width={240}
