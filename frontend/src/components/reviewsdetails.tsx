@@ -2,7 +2,7 @@ import { ReviewsResponse, User, Game } from "@/lib/types";
 import { ReviewForm } from "@/components/reviewform"
 import { AddRemoveGameButton } from "@/components/addremovegamebutton";
 
-export const ReviewsDetail = ({ reviews, user, game }: { reviews: ReviewsResponse, user: User, game: Game }) => {
+export const ReviewsDetail = ({ reviews, user, game }: { reviews: ReviewsResponse, user: User | null, game: Game }) => {
   const { avg_rating, rating_count } = reviews.stats;
   return (
     <div>
