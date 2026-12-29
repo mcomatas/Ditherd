@@ -5,27 +5,25 @@ export const ReviewList = ({ reviews }: { reviews: Review[] }) => {
   const reviewMap = reviews.map((review) => (
     <div
       key={review.id}
-      className="flex flex-col gap-y-2 py-2"
+      className="flex flex-col gap-y-2 border-t border-line py-5"
     >
-      <div className="border-b border-text-muted"/>
-      <div className="flex flex-row gap-x-1 text-text-muted">
-        Review by
+      <div className="flex flex-row items-center gap-x-2 text-sm text-text-muted">
+        <span>from</span>
         <Link href={`/users/${review.username}`}>
           <p className="font-semibold text-text-primary hover:underline">{review.username}</p>
         </Link>
-        {review.rating && <p className="text-text-secondary">- {review.rating}</p>}
+        {review.rating && <span className="ml-auto rounded-badge bg-rating px-2 py-0.5 font-semibold text-on-rating">{Number(review.rating)}</span>}
       </div>
-      <p className="text-text-secondary">{review.review_text}</p>
+      {review.review_text && <p className="max-w-3xl leading-relaxed wrap-break-word text-text-primary/80">{review.review_text}</p>}
     </div>
   ))
 
   return (
-    <div className="w-full max-w-7/10 mx-auto">
-      <h1 className="text-xl font-bold">Reviews</h1>
+    <div className="w-full max-w-6xl mx-auto px-4 mt-14">
+      <h2 className="font-heading text-xl font-semibold mb-4">Reviews</h2>
       {reviews.length === 0 ?
         <>
-          <div className="border-b border-text-muted py-1 mb-1"/>
-          <p className="text-text-secondary">No reviews yet...</p>
+          <p className="border-t border-line py-5 text-text-secondary">No reviews yet...</p>
         </>
         :
         reviewMap

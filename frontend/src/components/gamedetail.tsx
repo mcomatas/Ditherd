@@ -16,42 +16,41 @@ export const GameDetail = ({ game, children }: { game: DetailedGame, children?: 
   return (
     <>
       {game.artwork_url && (
-        <div className="flex flex-col h-130 items-center relative">
-          <Image
-            src={game.artwork_url}
-            alt={game.slug}
-            fill
-            loading="eager"
-            style={{ objectFit: "cover", objectPosition: "center 20%" }}
-            quality={100}
-          />
-          <div className="absolute inset-0 bg-linear-to-t from-background-end from-10% to-transparent to-50%" />
+        <div className="mx-auto w-full max-w-7xl">
+          <div className="relative h-64 mask-b-from-20% mask-x-from-80% sm:h-96">
+            <Image
+              src={game.artwork_url}
+              alt=""
+              fill
+              loading="eager"
+              className="object-cover object-[center_20%] opacity-60"
+              quality={100}
+            />
+          </div>
         </div>
       )}
-      <div
-        className={`flex flex-row max-w-7/10 min-h-125 mx-auto ${game.artwork_url && "-mt-25"} p-2 relative`}
-      >
-        <div className="flex flex-col shrink-0">
+      <div className={`relative mx-auto grid w-full max-w-6xl gap-8 px-4 md:grid-cols-[14rem_1fr] lg:grid-cols-[16rem_1fr_16rem] ${game.artwork_url ? "-mt-16" : "pt-12"}`}>
+        <div className="w-40 md:w-auto">
           <ImageModal
             thmb={cover.replace("t_cover_big", "t_1080p")}
             full={cover.replace("t_cover_big", "t_1080p")}
           />
         </div>
-        <div className="flex flex-col max-w-1/2 p-4">
-          <h1 className="font-bold text-4xl">{game.title}</h1>
+        <div className="flex flex-col items-start">
+          <h1 className="font-heading text-4xl font-medium text-balance sm:text-5xl">{game.title}</h1>
           <p
-            className={`text-text-secondary font-semibold mt-10 ${expanded ? "line-clamp-none" : "line-clamp-8"}`}
+            className={`mt-6 leading-relaxed text-text-secondary ${expanded ? "line-clamp-none" : "line-clamp-8"}`}
           >
             {game.description}
           </p>
           {isClamped && <button
             onClick={() => setExpanded(!expanded)}
-            className="text-sm ml-auto text-gray-400 hover:underline cursor-pointer"
+            className="mt-2 text-sm text-text-secondary hover:text-text-primary hover:underline cursor-pointer"
           >
             {expanded ? "Read less" : "Read more"}
           </button>}
         </div>
-        <div className="ml-auto justify-between">
+        <div className="md:col-start-2 lg:col-start-3">
           {children}
         </div>
       </div>

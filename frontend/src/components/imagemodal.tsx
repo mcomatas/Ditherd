@@ -35,7 +35,7 @@ export const ImageModal = ({ thmb, full }: { thmb: string, full: string }) => {
                 height={350}
                 width={263}
                 quality={100}
-                className="rounded-lg border-black border-solid border-2 hover:scale-105 transition"
+                className="w-full rounded-card border border-line shadow-elevated cursor-zoom-in hover:brightness-110 hover:scale-105 transition"
                 onClick={openModal}
             />
 
