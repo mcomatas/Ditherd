@@ -54,8 +54,8 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="max-w-sm mx-auto p-8">
-      <h1 className="text-2xl font-bold mb-6">
+    <div className="max-w-sm mx-auto px-4 py-16">
+      <h1 className="font-heading text-3xl font-medium mb-6">
         {isRegister ? "Create an account" : "Log in"}
       </h1>
 
@@ -66,7 +66,7 @@ export default function LoginPage() {
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           required
-          className="rounded-md bg-white/10 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/40"
+          className="rounded-control border border-line bg-surface px-4 py-2.5 text-sm placeholder:text-text-primary/50 focus:outline-none focus:ring-2 focus:ring-accent/50"
         />
 
         {isRegister && (
@@ -76,7 +76,7 @@ export default function LoginPage() {
             value={username}
             onChange={(e) => setUsername(e.target.value)}
             required
-            className="rounded-md bg-white/10 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/40"
+            className="rounded-control border border-line bg-surface px-4 py-2.5 text-sm placeholder:text-text-primary/50 focus:outline-none focus:ring-2 focus:ring-accent/50"
           />
         )}
 
@@ -88,7 +88,7 @@ export default function LoginPage() {
           required
           minLength={8}
           autoComplete="new-password"
-          className="rounded-md bg-white/10 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/40"
+          className="rounded-control border border-line bg-surface px-4 py-2.5 text-sm placeholder:text-text-primary/50 focus:outline-none focus:ring-2 focus:ring-accent/50"
         />
 
         {error && <p className="text-sm text-red-400">{error}</p>}
@@ -96,7 +96,7 @@ export default function LoginPage() {
         <button
           type="submit"
           disabled={loading}
-          className="rounded-md bg-primary/80 hover:bg-primary px-4 py-2 text-sm font-medium transition disabled:opacity-50 cursor-pointer"
+          className="rounded-control bg-button hover:bg-button-hover text-on-button font-semibold transition-colors cursor-pointer px-4 py-2.5 text-sm disabled:opacity-50"
         >
           {loading ? "Please wait…" : isRegister ? "Sign up" : "Log in"}
         </button>

@@ -4,11 +4,12 @@ import Link from 'next/link';
 import { Suspense } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { User } from '@/lib/types';
+import { SITE_NAME } from "@/lib/site"
 
 const NavbarLink = ({ href, children }: { href: string, children: React.ReactNode }) => {
   return (
     <Link
-      className={`text-md hover:bg-primary/30 transition rounded-md px-3 py-2`}
+      className={`text-sm text-text-primary/70 hover:text-text-primary hover:bg-text-primary/8 transition rounded-control px-3 py-2`}
       href={href}
     >
       {children}
@@ -16,27 +17,16 @@ const NavbarLink = ({ href, children }: { href: string, children: React.ReactNod
   );
 };
 
-const LoginLink = () => {
-  return (
-    <Link
-      className={`text-md hover:bg-primary/30 transition rounded-md px-3 py-2`}
-      href="/login"
-    >
-      Login
-    </Link>
-  )
-}
-
 const UserMenu = ({ user }: { user: User }) => {
   const router = useRouter();
 
   return (
-    <div className="flex flex-row items-center gap-x-3">
+    <div className="flex flex-row items-center gap-x-2">
       <NavbarLink href={`/users/${user.username}`}>
         {user.username}
       </NavbarLink>
       <button
-        className="bg-primary text-text-primary rounded-lg px-3 py-2 cursor-pointer"
+        className="text-sm border border-line text-text-primary/80 hover:text-text-primary hover:border-text-primary/40 transition rounded-control px-3 py-1.5 cursor-pointer"
         onClick={async () => {
           try {
             const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/auth/logout`, {
@@ -67,14 +57,14 @@ function SearchForm() {
   }
 
   return (
-    <form onSubmit={handleSearch}>
+    <form onSubmit={handleSearch} className="flex-1 sm:flex-none">
       <input
         key={query}
         defaultValue={query}
         type="text"
         name="query"
         placeholder="Search games..."
-        className="rounded-md bg-white/10 px-3 py-2 text-sm placeholder:text-text-primary/50 focus:outline-none focus:ring-2 focus:ring-primary/40"
+        className="w-full sm:w-52 rounded-control border border-line bg-surface/60 px-3 py-1.5 text-sm placeholder:text-text-primary/50 focus:outline-none focus:ring-2 focus:ring-accent/50"
       />
     </form>
   );
@@ -83,22 +73,23 @@ function SearchForm() {
 export const NavBar = ({ user }: { user: User | null }) => {
   return (
     <div className="w-full bg-navbar-glass sticky top-0 z-50">
-      <div className="flex justify-between items-center max-w-4xl mx-auto p-4">
-        <Link href="/" className="text-2xl font-bold">
-          Nexus
+      <div className="flex flex-wrap justify-between items-center gap-x-2 gap-y-2 max-w-6xl mx-auto px-4 py-3">
+        <Link href="/" className="font-logo text-xl font-extrabold font-stretch-expanded uppercase tracking-tight">
+          {SITE_NAME}
         </Link>
 
-        <div className="flex items-center gap-x-4">
+        {/* On phones this drops to its own row below the name and account links */}
+        <div className="order-last -ml-3 flex w-[calc(100%+0.75rem)] items-center gap-x-2 sm:order-none sm:ml-auto sm:w-auto">
           <NavbarLink href="/games">
-            GAMES
+            Games
           </NavbarLink>
 
           <Suspense>
             <SearchForm />
           </Suspense>
-
-          {user ? <UserMenu user={user} /> : <LoginLink />}
         </div>
+
+        {user ? <UserMenu user={user} /> : <NavbarLink href="/login">Login</NavbarLink>}
       </div>
     </div>
   )

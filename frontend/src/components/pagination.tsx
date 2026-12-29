@@ -17,7 +17,7 @@ export const Pagination = () => {
   return (
     <div>
       <button
-        className="bg-primary hover:bg-primary-dark transition-all cursor-pointer px-10 py-2 rounded-full"
+        className="rounded-control border border-line hover:border-text-primary/40 px-6 py-2 text-sm font-semibold transition-colors cursor-pointer"
         onClick={handleClick}
       >
         Load More

@@ -35,13 +35,13 @@ export const ImageModal = ({ thmb, full }: { thmb: string, full: string }) => {
                 height={350}
                 width={263}
                 quality={100}
-                className="rounded-lg border-black border-solid border-2 hover:scale-105 transition"
+                className="w-full rounded-card border border-line shadow-elevated cursor-zoom-in hover:brightness-110 hover:scale-105 transition"
                 onClick={openModal}
             />
 
             {isOpen && (
                 <div
-                    className="fixed inset-0 flex items-center justify-center bg-stone-900/80 backdrop-blur-xl z-50"
+                    className="fixed inset-0 flex items-center justify-center bg-black/70 backdrop-blur-md z-50"
                     onClick={closeModal}
                 >
                     <Image
@@ -50,7 +50,7 @@ export const ImageModal = ({ thmb, full }: { thmb: string, full: string }) => {
                         height={700}
                         width={500}
                         quality={100}
-                        className="rounded-lg w-auto h-auto max-h-[80vh] max-w-[80vw]"
+                        className="rounded-card w-auto h-auto max-h-[80vh] max-w-[80vw]"
                     />
                 </div>
             )}

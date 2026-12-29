@@ -29,14 +29,14 @@ export default async function GamePage({ params, searchParams }: GamePageProps) 
 
   return (
     <>
-      <div className="flex flex-col mb-10">
+      <div className="flex flex-col mb-20">
         <GameDetail game={game}>
           <ReviewsDetail reviews={reviews} user={user} game={game} />
         </GameDetail>
         <ReviewList reviews={reviews.reviews} />
         {reviews.reviews.length < Number(reviews.stats.review_count) && (
           <Link
-            className="block w-fit my-6 bg-primary hover:bg-primary-dark transition-all cursor-pointer px-10 py-2 rounded-full mx-auto"
+            className="block w-fit my-6 mx-auto rounded-control border border-line hover:border-text-primary/40 px-6 py-2 text-sm font-semibold transition-colors cursor-pointer"
             href={`/games/${slug}?reviewLimit=${limit + 10}`}
             scroll={false}
           >

@@ -8,8 +8,8 @@ export default async function ResetPasswordPage({ searchParams }: ResetPasswordP
   const { token } = await searchParams;
 
   return (
-    <div className="max-w-sm mx-auto p-8">
-      <h1 className="text-2xl font-bold mb-6">Choose a new password</h1>
+    <div className="max-w-sm mx-auto px-4 py-16">
+      <h1 className="font-heading text-3xl font-medium mb-6">Choose a new password</h1>
       {token ? (
         <ResetPasswordForm token={token} />
       ) : (

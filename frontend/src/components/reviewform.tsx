@@ -7,7 +7,7 @@ import { User, Review, Game } from "@/lib/types"
 import { useRouter } from "next/navigation";
 
 const Form = ({ onClose, userReview, game }: { onClose: () => void, userReview: Review | null, game: Game }) => {
-  const [rating, setRating] = useState(userReview?.rating?.toString() ?? "");
+  const [rating, setRating] = useState(userReview?.rating ? String(Number(userReview.rating)) : "");
   const [reviewText, setReviewText] = useState(userReview?.review_text);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
@@ -55,51 +55,85 @@ const Form = ({ onClose, userReview, game }: { onClose: () => void, userReview: 
   }
 
   return (
-    <div className="fixed inset-0 flex items-center justify-center bg-black/20 backdrop-blur-xl z-50">
-      <div className="bg-surface-elevated rounded-lg h-150 w-200 flex flex-col shadow-shadow-elevated border border-text-secondary/50">
-        <div className="flex ml-auto">
+    <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-black/60 p-4 backdrop-blur-sm">
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-label={`Rate ${game.title}`}
+        className="w-full max-w-xl rounded-card border border-line bg-surface p-6 shadow-elevated"
+      >
+        <div className="mb-6 flex items-start justify-between gap-x-4">
+          <h2 className="font-heading text-2xl font-medium text-balance">{game.title}</h2>
           <button
             onClick={onClose}
-            className="text-2xl text-text-secondary p-2 pr-5 hover:text-text-primary cursor-pointer transition-colors"
+            aria-label="Close"
+            className="text-2xl text-text-secondary hover:text-text-primary cursor-pointer transition-colors"
           >
             <IoClose />
           </button>
         </div>
-        <div className="flex flex-col items-center justify-center space-x-20 p-5">
-          {error &&
-            <p className="text-red-400 font-semibold py-2">
-              {error}
-            </p>
-          }
-          <form className="flex flex-col space-y-5" onSubmit={handleSubmit}>
-            <input
-              className="bg-background-mid rounded-lg p-2.5 border border-primary/50 text-text-primary placeholder:text-text-secondary focus:outline-2 focus:outline-primary-light/70 focus:border-transparent transition-all"
-              name="score"
-              placeholder="Score"
-              type="number"
-              step="0.1"
-              max="10"
-              min="1"
-              value={rating}
-              onChange={(e) => setRating(e.target.value)}
-            />
-            <textarea
-              className="bg-background-mid rounded-lg h-90 w-120 p-2.5 text-sm border border-primary/50 text-text-primary placeholder:text-text-secondary focus:outline-2 focus:outline-primary-light/70 focus:border-transparent transition-all duration-300 resize-none"
-              placeholder="Write your review here..."
-              name="review"
-              value={reviewText ?? ""}
-              maxLength={5000}
-              onChange={(e) => setReviewText(e.target.value)}
-            />
-            <button
-              type="submit"
-              disabled={submitting}
-              className="bg-primary hover:bg-primary-dark text-white w-30 mx-auto rounded-lg py-2.5 font-semibold transition-all hover:shadow-lg cursor-pointer disabled:opacity-50"
-            >
-              {submitting ? "Saving..." : "Save"}
-            </button>
-          </form>
-        </div>
+
+        <form className="flex flex-col gap-y-5" onSubmit={handleSubmit}>
+          <div>
+            <div className="flex items-center justify-between text-sm">
+              <label htmlFor="score" className="text-text-secondary">Your score</label>
+              {rating !== "" && (
+                <button
+                  type="button"
+                  onClick={() => setRating("")}
+                  className="text-text-secondary hover:text-text-primary hover:underline cursor-pointer"
+                >
+                  Clear
+                </button>
+              )}
+            </div>
+            {/* The number and the slider share one value, so you can type or drag */}
+            <div className="mt-2 flex items-center gap-x-4">
+              <input
+                id="score"
+                className="w-24 rounded-xl bg-transparent text-center font-heading text-5xl font-semibold tracking-tight placeholder:text-text-muted focus:outline-none focus:ring-2 focus:ring-accent/50 [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none"
+                name="score"
+                placeholder="-"
+                type="number"
+                step="0.1"
+                max="10"
+                min="1"
+                value={rating}
+                onChange={(e) => setRating(e.target.value)}
+              />
+              <input
+                type="range"
+                aria-label="Score slider"
+                min="1"
+                max="10"
+                step="0.1"
+                value={rating || "1"}
+                onChange={(e) => setRating(e.target.value)}
+                className={`flex-1 cursor-pointer accent-accent scheme-dark ${rating === "" ? "opacity-50" : ""}`}
+              />
+            </div>
+          </div>
+
+          <textarea
+            className="h-56 w-full resize-none rounded-card border border-line bg-background-start px-4 py-3 text-sm leading-relaxed placeholder:text-text-primary/50 focus:outline-none focus:ring-2 focus:ring-accent/50"
+            placeholder="What did you think? (optional)"
+            aria-label="Your review"
+            name="review"
+            value={reviewText ?? ""}
+            maxLength={5000}
+            onChange={(e) => setReviewText(e.target.value)}
+          />
+
+          {error && <p className="text-sm text-red-400">{error}</p>}
+
+          <button
+            type="submit"
+            disabled={submitting}
+            className="ml-auto rounded-control bg-button px-8 py-2 font-semibold text-on-button transition-colors hover:bg-button-hover cursor-pointer disabled:opacity-50"
+          >
+            {submitting ? "Saving..." : "Save"}
+          </button>
+        </form>
       </div>
     </div>
   )
@@ -121,12 +155,12 @@ export const ReviewForm = ({ user, userReview, game }: { user: User | null, user
   }, [isOpen]);
 
   return (
-    <div className="flex justify-center pt-2">
+    <div className="w-full">
       {user ?
         <>
           <button
             onClick={openModal}
-            className="font-semibold hover:text-gray-400 cursor-pointer"
+            className="w-full px-4 py-2 rounded-control bg-button hover:bg-button-hover text-on-button font-semibold transition-colors cursor-pointer"
           >
             Rate Game
           </button>
@@ -136,7 +170,7 @@ export const ReviewForm = ({ user, userReview, game }: { user: User | null, user
         </>
         :
         <Link
-          className="text-md whitespace-nowrap cursor-pointer"
+          className="block w-full px-4 py-2 text-center text-balance text-sm rounded-control bg-button hover:bg-button-hover text-on-button font-semibold transition-colors cursor-pointer"
           href="/login"
         >
           Sign in to log, rate, or review

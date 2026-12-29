@@ -29,21 +29,21 @@ export default async function UserPage({ params }: UserPageProps) {
   const joined = new Date(user.created_at).toLocaleDateString("en-US", { month: "long", year: "numeric" });
 
   return (
-    <div className="max-w-4xl mx-auto px-4 py-8">
-      <h1 className="text-3xl font-bold">{user.username}</h1>
-      <p className="text-sm text-text-primary/60">Joined {joined}</p>
+    <div className="max-w-6xl mx-auto px-4 py-12">
+      <h1 className="font-heading text-4xl font-medium">{user.username}</h1>
+      <p className="mt-1 text-sm text-text-secondary">Joined {joined}</p>
 
-      <div className="flex flex-row gap-x-8 mt-4 mb-6">
-        <p><span className="font-semibold">{logs.length}</span> played</p>
-        <p><span className="font-semibold">{reviewCount}</span> reviewed</p>
-        <p><span className="font-semibold">{avgRating}</span> avg rating</p>
+      <div className="flex flex-row flex-wrap gap-x-8 gap-y-2 mt-6 mb-8 text-text-secondary">
+        <p><span className="font-semibold text-text-primary">{logs.length}</span> played</p>
+        <p><span className="font-semibold text-text-primary">{reviewCount}</span> reviewed</p>
+        <p><span className="font-semibold text-text-primary">{avgRating}</span> avg rating</p>
       </div>
 
       {logs.length === 0 ? (
-        <p className="border-t border-text-muted py-6 text-text-primary/60">No games logged yet.</p>
+        <p className="border-t border-line py-6 text-text-secondary">No games logged yet.</p>
       ) : (
         logs.map((log) => (
-          <div key={log.igdb_id} className="flex flex-row gap-x-6 py-6 border-t border-text-muted">
+          <div key={log.igdb_id} className="flex flex-row gap-x-6 py-6 border-t border-line">
             <div className="w-32 shrink-0">
               <GameCard game={log} rating={log.rating} />
             </div>
@@ -52,7 +52,7 @@ export default async function UserPage({ params }: UserPageProps) {
                 {log.title}
               </Link>
               {log.review_text && (
-                <p className="text-text-primary/80 whitespace-pre-line wrap-break-word">{log.review_text}</p>
+                <p className="max-w-3xl leading-relaxed text-text-primary/80 whitespace-pre-line wrap-break-word">{log.review_text}</p>
               )}
             </div>
           </div>

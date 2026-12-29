@@ -16,10 +16,10 @@ export default async function GamesPage({ searchParams }: GamesPageProps) {
   const { games, count }: { games: Game[], count: number } = await apiFetch(path);
 
   return (
-    <div className="flex flex-col items-center mx-auto gap-5 py-5">
-      <div className="grid grid-cols-4 gap-4 max-w-6xl mx-auto">
+    <div className="flex flex-col items-center gap-10 max-w-6xl mx-auto px-4 py-10">
+      <div className="grid w-full grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-6 lg:grid-cols-4">
         {games.length === 0 ? (
-          <p className="col-span-4 text-text-primary/60">
+          <p className="col-span-full text-text-primary/60">
             {query ? `No games found for "${query}".` : "No games to show."}
           </p>
         ) : (
