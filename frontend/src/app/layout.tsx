@@ -1,6 +1,11 @@
 import "./globals.css";
 import { NavBar } from "@/components/navbar";
 import { getCurrentUser } from "@/lib/session";
+import { Archivo, Instrument_Sans, Bricolage_Grotesque } from "next/font/google";
+
+const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-archivo" });
+const instrument = Instrument_Sans({ subsets: ["latin"], variable: "--font-instrument-sans" });
+const bricolage = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-bricolage-grotesque" });
 
 export default async function RootLayout({
   children,
@@ -12,9 +17,9 @@ export default async function RootLayout({
   return (
     <html
       lang="en"
-      className={`min-h-full antialiased`}
+      className={`min-h-full antialiased ${archivo.variable} ${instrument.variable} ${bricolage.variable}`}
     >
-      <body className="min-h-dvh bg-fixed bg-linear-to-t from-background-start to-background-end to-40% text-text-primary font-body">
+      <body className="min-h-dvh bg-page text-text-primary font-body">
         <NavBar user={user}/>
         <main>{children}</main>
       </body>

@@ -1,31 +1,56 @@
 @import "tailwindcss";
 
 @theme {
-    --color-background-start: #0f1419;
-    --color-background-mid: #1a1f2e;
-    --color-background-end: #1e2433;
+    --color-background-start: #1b1a18;
+    --color-background-mid: #22211e;
+    --color-background-end: #1b1a18;
 
-    --color-surface: #252d3a;
-    --color-surface-light: #2d3644;
-    --color-surface-elevated: #3a4556;
+    --color-surface: #242320;
+    --color-surface-light: #2c2a27;
+    --color-surface-elevated: #35332f;
 
-    --color-primary: #7b68ee;
-    --color-primary-dark: #4a3799;
-    --color-primary-light: #8b78fe;
+    --color-primary: #6f62a0;
+    --color-primary-dark: #5d5189;
+    --color-primary-light: #b8a9e8;
 
-    --color-text-primary: #e8edf2;
-    --color-text-primary-light: #f5f7fa;
-    --color-text-secondary: #546e7a;
-    --color-text-muted: #3a4a56;
+    --color-text-primary: #ece8df;
+    --color-text-primary-light: #f8f5ee;
+    --color-text-secondary: #aea89c;
+    --color-text-muted: #968f83;
+
+    /* Thin borders and dividers */
+    --color-line: rgba(236, 232, 223, 0.13);
+    /* Small touches of color: focus rings, the "Played" state */
+    --color-accent: #b8a9e8;
+
+    --color-button: #b8a9e8;
+    --color-button-hover: #cabdf2;
+    --color-on-button: #1f1d1a;
+
+    --color-rating: #e9e5db;
+    --color-on-rating: #1f1d1a;
+
+    --radius-card: 1.25rem;
+    --radius-control: 9999px;
+    --radius-badge: 9999px;
 
     --shadow-elevated: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
 
-    --font-heading: var(--font-outfit), system-ui, sans-serif;
-    --font-body: var(--font-inter), system-ui, sans-serif;
+/* "inline" because next/font sets these variables on <html> */
+@theme inline {
+    --font-heading: var(--font-bricolage-grotesque), system-ui, sans-serif;
+    /* Only for the site name */
+    --font-logo: var(--font-archivo), system-ui, sans-serif;
+    --font-body: var(--font-instrument-sans), system-ui, sans-serif;
+}
+
+@utility bg-page {
+    background: var(--color-background-start);
 }
 
 @utility bg-navbar-glass {
-    background: rgba(15, 20, 25, 0.8);
+    background: rgba(27, 26, 24, 0.85);
     backdrop-filter: blur(12px);
-    border-bottom: 1px solid rgba(74, 158, 255, 0.15);
+    border-bottom: 1px solid var(--color-line);
 }
