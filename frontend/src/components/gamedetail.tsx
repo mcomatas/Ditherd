@@ -3,15 +3,26 @@
 import Image from "next/image";
 import { DetailedGame } from "@/lib/types";
 import { ImageModal } from "@/components/imagemodal";
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import { getCoverUrl } from "@/lib/covers";
 
 export const GameDetail = ({ game, children }: { game: DetailedGame, children?: React.ReactNode }) => {
   const cover = getCoverUrl(game.cover_url);
   const [expanded, setExpanded] = useState(false);
-  // Heuristic: show the toggle only when the description is long enough to clamp.
-  // Approximate (char count, not rendered lines) but no layout measurement needed.
-  const isClamped = !!game.description && game.description.length > 500;
+  const descriptionRef = useRef<HTMLParagraphElement>(null);
+  const [isClamped, setIsClamped] = useState(false);
+
+  useEffect(() => {
+    const el = descriptionRef.current;
+    if (!el || expanded) return;
+
+    const observer = new ResizeObserver(() => {
+      setIsClamped(el.scrollHeight > el.clientHeight);
+    });
+    observer.observe(el);
+
+    return () => observer.disconnect();
+  }, [expanded, game.description]);
 
   return (
     <>
@@ -40,6 +51,7 @@ export const GameDetail = ({ game, children }: { game: DetailedGame, children?: 
           <h1 className="font-heading text-4xl font-medium text-balance sm:text-5xl">{game.title}</h1>
           <p
             className={`mt-6 leading-relaxed text-text-secondary ${expanded ? "line-clamp-none" : "line-clamp-8"}`}
+            ref={descriptionRef}
           >
             {game.description}
           </p>
