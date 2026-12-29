@@ -17,7 +17,7 @@ export const GameDetail = ({ game, children }: { game: DetailedGame, children?: 
     <>
       {game.artwork_url && (
         <div className="mx-auto w-full max-w-7xl">
-          <div className="relative h-64 mask-b-from-20% mask-x-from-80% sm:h-96">
+          <div className="relative h-64 mask-b-from-30% mask-x-from-80% sm:h-110">
             <Image
               src={game.artwork_url}
               alt=""
@@ -29,7 +29,7 @@ export const GameDetail = ({ game, children }: { game: DetailedGame, children?: 
           </div>
         </div>
       )}
-      <div className={`relative mx-auto grid w-full max-w-6xl gap-8 px-4 md:grid-cols-[14rem_1fr] lg:grid-cols-[16rem_1fr_16rem] ${game.artwork_url ? "-mt-16" : "pt-12"}`}>
+      <div className={`relative mx-auto grid w-full max-w-6xl gap-8 px-4 md:grid-cols-[14rem_1fr] lg:grid-cols-[16rem_1fr_16rem] ${game.artwork_url ? "-mt-16 sm:-mt-24" : "pt-12"}`}>
         <div className="w-40 md:w-auto">
           <ImageModal
             thmb={cover.replace("t_cover_big", "t_1080p")}
@@ -45,12 +45,12 @@ export const GameDetail = ({ game, children }: { game: DetailedGame, children?: 
           </p>
           {isClamped && <button
             onClick={() => setExpanded(!expanded)}
-            className="mt-2 text-sm text-text-secondary hover:text-text-primary hover:underline cursor-pointer"
+            className="mt-2 text-sm text-text-secondary hover:text-text-primary hover:underline cursor-pointer ml-auto"
           >
             {expanded ? "Read less" : "Read more"}
           </button>}
         </div>
-        <div className="md:col-start-2 lg:col-start-3">
+        <div className={`md:col-start-2 lg:col-start-3 ${game.artwork_url ? "lg:mt-24" : ""}`}>
           {children}
         </div>
       </div>
