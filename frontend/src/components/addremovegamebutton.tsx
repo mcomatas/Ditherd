@@ -6,7 +6,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 
 export const AddRemoveGameButton = ({ game, userReview }: { game: Game, userReview: Review | null }) => {
-  const [played, setPlayed] = useState(userReview !== undefined);
+  const [played, setPlayed] = useState(!!userReview);
   const [pending, setPending] = useState(false);
   const router = useRouter();
 
