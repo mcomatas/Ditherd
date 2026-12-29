@@ -7,18 +7,18 @@ export const GameCard = ({ game, rating }: { game: Game; rating?: string | null 
   return (
     <Link
       href={`/games/${game.slug}`}
-      className="relative block w-fit"
+      className="group relative block w-fit"
     >
       {rating &&
-        <span className="absolute top-2 right-2 bg-primary rounded-full px-2 py-0.5 text-sm font-semibold">
+        <span className="absolute z-10 -top-2 -right-2 rounded-badge bg-rating px-2.5 py-1 text-sm font-semibold text-on-rating ring-4 ring-background-start">
           {Number(rating)}
         </span>
       }
       <Image
-        className="rounded-lg border-black border-solid border-2 aspect-9/12 hover:border-text-primary/70 hover:border-4 transition-all"
-        src={getCoverUrl(game.cover_url)}
+        className="aspect-3/4 rounded-card object-cover transition duration-300 motion-safe:group-hover:-translate-y-1 motion-safe:group-hover:-rotate-1 motion-safe:group-hover:scale-105"
+        src={getCoverUrl(game.cover_url).replace("t_cover_big", "t_cover_big_2x")}
         alt={game.title}
-        height={300}
+        height={320}
         width={240}
         quality={100}
       />

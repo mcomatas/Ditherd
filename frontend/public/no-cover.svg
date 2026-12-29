@@ -1,20 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="600" height="800" viewBox="0 0 600 800">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#2d3644"/>
-      <stop offset="1" stop-color="#1a1f2e"/>
+      <stop offset="0" stop-color="#2c2a27"/>
+      <stop offset="1" stop-color="#22211e"/>
     </linearGradient>
   </defs>
   <rect width="600" height="800" fill="url(#bg)"/>
 
   <!-- Controller -->
-  <g fill="none" stroke="#7b68ee" stroke-width="14" stroke-linecap="round" stroke-linejoin="round">
+  <g fill="none" stroke="#b8a9e8" stroke-width="14" stroke-linecap="round" stroke-linejoin="round">
     <rect x="160" y="270" width="280" height="170" rx="85"/>
     <path d="M235 327v56M207 355h56"/>
   </g>
-  <circle cx="350" cy="376" r="13" fill="#7b68ee"/>
-  <circle cx="386" cy="334" r="13" fill="#7b68ee"/>
+  <circle cx="350" cy="376" r="13" fill="#b8a9e8"/>
+  <circle cx="386" cy="334" r="13" fill="#b8a9e8"/>
 
-  <text x="300" y="530" text-anchor="middle" fill="#e8edf2" fill-opacity="0.6"
+  <text x="300" y="530" text-anchor="middle" fill="#ece8df" fill-opacity="0.6"
         font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="44" font-weight="600">No cover</text>
 </svg>
