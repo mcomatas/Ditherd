@@ -34,13 +34,15 @@ export const AddRemoveGameButton = ({ game, userReview }: { game: Game, userRevi
     <button
       onClick={toggle}
       disabled={pending}
-      className="text-6xl text-primary cursor-pointer hover:text-primary-light pb-1"
+      aria-pressed={played}
+      className={`flex w-full items-center justify-center gap-x-2 rounded-control border px-4 py-2 text-sm font-semibold transition-colors cursor-pointer ${played ? "border-accent/50 bg-accent/15 text-accent" : "border-line text-text-primary/80 hover:border-text-primary/40 hover:text-text-primary"}`}
     >
       {played ?
-        <IoGameController />
+        <IoGameController className="text-xl" />
         :
-        <IoGameControllerOutline />
+        <IoGameControllerOutline className="text-xl" />
       }
+      {played ? "Played" : "Mark as played"}
     </button>
   )
 }
