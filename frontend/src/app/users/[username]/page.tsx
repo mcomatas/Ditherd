@@ -1,15 +1,15 @@
 import { apiFetch } from "@/lib/games";
 import { GameCard } from "@/components/gamecard";
-import { GameLog } from "@/lib/types";
+import { GameLog, PublicUser } from "@/lib/types";
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import type { Metadata } from "next";
 
 type UserPageProps = {
   params: Promise<{ username: string }>;
 }
 
-export default async function UserPage({ params }: UserPageProps) {
-  const { username } = await params;
+async function getUser(username: string): Promise<PublicUser> {
   const userPath = `users/username/${username}`;
   let user;
   try {
@@ -18,6 +18,21 @@ export default async function UserPage({ params }: UserPageProps) {
     if (err instanceof Error && err.message === "404") notFound();
     throw err;
   }
+  return user;
+}
+
+export async function generateMetadata({ params }: UserPageProps): Promise<Metadata> {
+  const { username } = await params;
+  const user = await getUser(username);
+  return {
+    title: `${user.username}'s profile`,
+    description: `${user.username}'s collection of games and reviews`
+  }
+}
+
+export default async function UserPage({ params }: UserPageProps) {
+  const { username } = await params;
+  const user = await getUser(username);
   const logsPath = `game-logs?user_id=${user.id}`;
   const logs: GameLog[] = await apiFetch(logsPath);
 

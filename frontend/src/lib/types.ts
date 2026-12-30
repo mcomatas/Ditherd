@@ -52,3 +52,9 @@ export type User = {
   email: string,
   username: string,
 }
+
+export type PublicUser = {
+  id: string,
+  username: string,
+  created_at: string,
+}

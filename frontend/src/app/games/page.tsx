@@ -2,10 +2,16 @@ import { apiFetch } from "@/lib/games";
 import { GameCard } from "@/components/gamecard";
 import { Game } from "@/lib/types";
 import { Pagination } from "@/components/pagination";
+import type { Metadata } from "next";
 
 type GamesPageProps = {
   searchParams: Promise<{ query?: string, limit?: string }>;
 };
+
+export async function generateMetadata({ searchParams }: GamesPageProps): Promise<Metadata> {
+  const { query } = await searchParams;
+  return { title: query ? `Search results for "${query}"` : "Games"}
+}
 
 export default async function GamesPage({ searchParams }: GamesPageProps) {
   const { query, limit = '32' } = await searchParams;

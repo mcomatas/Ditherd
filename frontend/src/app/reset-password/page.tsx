@@ -1,8 +1,11 @@
 import ResetPasswordForm from "@/components/resetpasswordform";
+import type { Metadata } from "next";
 
 type ResetPasswordPageProps = {
   searchParams: Promise<{ token?: string }>;
 };
+
+export const metadata: Metadata = { title: "Choose a new password" };
 
 export default async function ResetPasswordPage({ searchParams }: ResetPasswordPageProps) {
   const { token } = await searchParams;
