@@ -2,11 +2,11 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 
-export default function LoginForm() {
+export default function AuthForm({ mode }: { mode: "login" | "register" }) {
   const router = useRouter();
 
-  const [mode, setMode] = useState<"login" | "register">("login");
   const [email, setEmail] = useState("");
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
@@ -15,11 +15,6 @@ export default function LoginForm() {
 
   const isRegister = mode === "register";
   const endpoint = isRegister ? "auth/register" : "auth/login";
-
-  function toggle() {
-    setMode(isRegister ? "login" : "register");
-    setError(null);
-  }
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -87,7 +82,7 @@ export default function LoginForm() {
           onChange={(e) => setPassword(e.target.value)}
           required
           minLength={8}
-          autoComplete="new-password"
+          autoComplete={isRegister ? "new-password" : "current-password"}
           className="rounded-control border border-line bg-surface px-4 py-2.5 text-sm placeholder:text-text-primary/50 focus:outline-none focus:ring-2 focus:ring-accent/50"
         />
 
@@ -102,14 +97,14 @@ export default function LoginForm() {
         </button>
       </form>
 
-      <button
-        onClick={toggle}
-        className="mt-4 text-sm text-text-primary/70 hover:text-text-primary transition hover:underline cursor-pointer"
+      <Link
+        href={isRegister ? "/login" : "/register"}
+        className="mt-4 inline-block text-sm text-text-primary/70 hover:text-text-primary transition hover:underline"
       >
         {isRegister
           ? "Already have an account? Log in"
           : "Need an account? Sign up"}
-      </button>
+      </Link>
 
       {!isRegister && (
         <p className="mt-4 text-sm text-text-primary/60">
