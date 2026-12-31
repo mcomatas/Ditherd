@@ -34,7 +34,7 @@ export const GameDetail = ({ game, children }: { game: DetailedGame, children?: 
               alt=""
               fill
               loading="eager"
-              className="object-cover object-[center_20%] opacity-60"
+              className="object-cover object-top opacity-60"
               quality={100}
             />
           </div>
