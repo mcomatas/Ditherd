@@ -37,10 +37,19 @@ export default async function Home() {
       {logs.length === 0 ? (
         <p className="border-t border-line py-6 text-text-primary/60">No activity yet.</p>
       ) : (
-        <div className="flex flex-row gap-x-6 overflow-x-auto pt-3 pb-4 [scrollbar-width:thin] [scrollbar-color:var(--color-line)_transparent] -mx-2 px-2">
-          {logs.map((log) => (
-            <div key={log.id} className="flex flex-col gap-y-1 w-45 shrink-0">
+        <div className="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 sm:gap-x-6 lg:grid-cols-5">
+          {logs.slice(0, 6).map((log) => (
+            <div key={log.id} className="flex min-w-0 flex-col gap-y-1 lg:nth-6:hidden">
               <GameCard game={log} />
+              <Link href={`/games/${log.slug}`} className="mt-2 font-semibold truncate hover:underline">
+                {log.title}
+              </Link>
+              <p className="text-sm text-text-secondary">
+                from{" "}
+                <Link href={`/users/${log.username}`} className="font-semibold text-text-primary hover:underline">
+                  {log.username}
+                </Link>
+              </p>
               {(log.rating || log.review_text) && (
                 <div className="mt-2 flex items-center gap-x-3 text-sm font-medium">
                   {log.rating && (
@@ -51,15 +60,6 @@ export default async function Home() {
                   {log.review_text && <IoChatbubble className="text-sky-300" aria-label="Has a review" />}
                 </div>
               )}
-              <Link href={`/games/${log.slug}`} className="mt-2 font-semibold truncate hover:underline">
-                {log.title}
-              </Link>
-              <p className="text-sm text-text-secondary">
-                from{" "}
-                <Link href={`/users/${log.username}`} className="font-semibold text-text-primary hover:underline">
-                  {log.username}
-                </Link>
-              </p>
               {log.review_text && (
                 <p className="text-sm text-text-primary/80 line-clamp-3 wrap-break-word">{log.review_text}</p>
               )}
