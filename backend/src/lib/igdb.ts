@@ -13,7 +13,20 @@ interface IgdbGameRaw {
   summary?: string; // description
   storyline?: string; // (fallback)
   cover?: { url: string }; // single object
-  artworks?: { url: string }[]; // array - might not have any`
+  artworks?: {
+    id: number,
+    alpha_channel: boolean,
+    height: number,
+    url: string,
+    width: number,
+    artwork_type: number
+  }[]; // array - might not have any
+  screenshots?: {
+    id: number,
+    height: number,
+    url: string,
+    width: number
+  }[];
   first_release_date?: number; // unix Seconds -> release year
 }
 
@@ -123,14 +136,30 @@ function mapIgdbGame(game: IgdbGameRaw): Game {
     cover_url: game.cover
       ? `https:${game.cover.url.replace("t_thumb", "t_cover_big")}`
       : null,
-    artwork_url: game.artworks?.[0]
-      ? `https:${game.artworks[0]?.url.replace("t_thumb", "t_1080p")}`
-      : null,
+    artwork_url: pickArtwork(game),
     slug: game.slug ?? null,
     release_year: game.first_release_date
       ? new Date(game.first_release_date * 1000).getUTCFullYear()
       : null,
   };
+}
+
+// Pick artwork function to try and pick the best artwork from the multiple ones on IGDB
+const ARTWORK_PRIORITY = [2, 1, 3, 4];
+
+function isWideEnough(image: { width: number; height: number }) {
+  return image.width >= 1200 && image.width > image.height * 1.5;
+}
+
+export function pickArtwork(game: IgdbGameRaw): string | null {
+  const candidates = (game.artworks ?? [])
+    .filter((art) => ARTWORK_PRIORITY.includes(art.artwork_type) && !art.alpha_channel && isWideEnough(art))
+    .sort((a, b) => {
+      const priority = ARTWORK_PRIORITY.indexOf(a.artwork_type) - ARTWORK_PRIORITY.indexOf(b.artwork_type);
+      return priority === 0 ? b.width - a.width : priority
+    });
+  const best = candidates[0] ?? game.screenshots?.find(isWideEnough);
+  return best ? `https:${best.url.replace("t_thumb", "t_1080p")}` : null;
 }
 
 async function insertGame(game: Game) {
@@ -152,7 +181,7 @@ export async function fetchGameFromIGDB(igdbId: number) {
       "Authorization": `Bearer ${accessToken}`,
     },
     body: `
-      fields cover.url, slug, name, storyline, summary, artworks.url, first_release_date;
+      fields cover.url, slug, name, storyline, summary, artworks.url, artworks.height, artworks.width, artworks.alpha_channel, artworks.artwork_type, screenshots.url, screenshots.width, screenshots.height, first_release_date;
       where id = ${igdbId};
     `
   });
@@ -197,7 +226,7 @@ export async function fetchGameFromIGDBBySlug(slug: string) {
       "Authorization": `Bearer ${accessToken}`,
     },
     body: `
-      fields cover.url, slug, name, storyline, summary, artworks.url, first_release_date;
+      fields cover.url, slug, name, storyline, summary, artworks.url, artworks.height, artworks.width, artworks.alpha_channel, artworks.artwork_type, screenshots.url, screenshots.width, screenshots.height, first_release_date;
       where slug = "${slug}";
     `
   });
