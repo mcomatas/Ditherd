@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import Image from 'next/image';
 import { Suspense } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { User } from '@/lib/types';
@@ -74,8 +75,8 @@ export const NavBar = ({ user }: { user: User | null }) => {
   return (
     <div className="w-full bg-navbar-glass sticky top-0 z-50">
       <div className="flex flex-wrap justify-between items-center gap-x-2 gap-y-2 max-w-6xl mx-auto px-4 py-3">
-        <Link href="/" className="font-logo text-xl font-extrabold font-stretch-expanded uppercase tracking-tight">
-          {SITE_NAME}
+        <Link href="/" className="py-2">
+          <Image src="/wordmark.svg" alt={SITE_NAME} width={5722} height={688} loading="eager" className="h-5 w-auto" />
         </Link>
 
         {/* On phones this drops to its own row below the name and account links */}
