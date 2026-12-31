@@ -3,7 +3,7 @@
   "configVersion": 1,
   "workspaces": {
     "": {
-      "name": "nexus",
+      "name": "ditherd",
       "devDependencies": {
         "@types/bun": "latest",
       },

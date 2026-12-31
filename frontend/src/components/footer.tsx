@@ -10,7 +10,7 @@ export const Footer = () => {
         <div className="flex flex-row gap-x-4">
           <p>Powered by <a href="https://www.igdb.com/" target="_blank" className="font-semibold hover:text-text-primary transition">IGDB</a></p>
           <p>Made by <a href="https://michael.cafe" target="_blank" className="font-semibold hover:text-text-primary transition">Michael</a></p>
-          <a href="https://github.com/mcomatas/Nexus" target="_blank" className="hover:text-text-primary transition">Source</a>
+          <a href="https://github.com/mcomatas/Ditherd" target="_blank" className="hover:text-text-primary transition">Source</a>
         </div>
         <div className="flex flex-row gap-x-4">
           <p>© {year} {SITE_NAME}</p>
